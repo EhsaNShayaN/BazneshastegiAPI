@@ -1,0 +1,3 @@
+﻿namespace Bazneshastegi.Contracts.FormsContract.GetRequestHistoryByRequestNOContract;
+
+public readonly record struct GetRequestHistoryByRequestNOApiRequest(string RequestNO);

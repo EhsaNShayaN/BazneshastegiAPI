@@ -1,0 +1,3 @@
+﻿namespace Bazneshastegi.Contracts.FormsContract.RetirementStatementContract;
+
+public readonly record struct RetirementStatementApiRequest(string RetirementStatementId);

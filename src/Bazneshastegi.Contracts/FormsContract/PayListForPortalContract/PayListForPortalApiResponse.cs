@@ -1,0 +1,23 @@
+﻿namespace Bazneshastegi.Contracts.FormsContract.PayListForPortalContract;
+public readonly record struct PayListForPortalApiResponse(
+    string PayId,
+    string PayType,
+    string PensionaryId,
+    string PersonId,
+    bool? PensionaryIsRetired,
+    string RetirementStatementId,
+    decimal? PayAmount,
+    decimal? PayDebitAmount,
+    decimal? PayCreditAmount,
+    DateTime? PayDate,
+    DateTime? PayConfirmDate,
+    int? CurrentYear,
+    int? CurrentMonth,
+    string RequestId,
+    string PersonNationalCode,
+    string PersonFirstName,
+    string PersonLastName,
+    string PersonEmploymentTypeName,
+    string PersonBankName,
+    string PersonBankBranchName,
+    string PersonAccount);
