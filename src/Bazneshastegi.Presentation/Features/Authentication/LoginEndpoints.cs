@@ -15,11 +15,13 @@ public static partial class LoginEndpoints
     static List<Func<IEndpointRouteBuilder, RouteHandlerBuilder>> _routeHandlerBuilders = new();
     static string GetPath() => Path.Combine(AppContext.BaseDirectory, $"response.txt");
     static string GetRequestPath() => Path.Combine(AppContext.BaseDirectory, $"request.txt");
+    static string GetResultPath() => Path.Combine(AppContext.BaseDirectory, $"result.txt");
     static LoginEndpoints()
     {
         SSOLogin();
         SSOLoginRedirect();
         SSOTest();
+        SSOTest2();
         SSOLogout();
     }
     public static void AddAllEndpoitnts(WebApplication app, RouteGroupBuilder? group = null)
@@ -137,23 +139,6 @@ public static partial class LoginEndpoints
             return builder;
         });
     }
-    static void SSOTest()
-    {
-        _routeHandlerBuilders.Add((app) =>
-        {
-            var builder = app.MapGet("api/v1/sso/test",
-                async (CancellationToken cancellationToken) =>
-                {
-                    var result = string.Empty;
-                    result += File.Exists(GetRequestPath()) ? "درخواست: " + File.ReadAllText(GetRequestPath()) : "";
-                    result += Environment.NewLine + Environment.NewLine;
-                    result += File.Exists(GetPath()) ? "پاسخ: " + File.ReadAllText(GetPath()) : "";
-                    return TypedResults.Ok(result);
-                }).WithTags(TagName);
-            return builder;
-        });
-    }
-
     static async Task<IResult> SSOAuthenticate(
         IHttpContextAccessor httpContextAccessor,
         ISender sender,
@@ -188,7 +173,41 @@ public static partial class LoginEndpoints
             //return DefaultResponseFactory.Instance.CreateOk(result);
             error = $"?error={HttpUtility.UrlEncode(result.Error.Code)}";
         }
+
+        using StreamWriter outputFile3 = new(GetResultPath());
+        await outputFile3.WriteAsync(DateTime.Now + Environment.NewLine + JsonSerializer.Serialize(result));
+        outputFile3.Close();
+
         return TypedResults.Redirect($"{opts.Value.FrontRedirectUrl}{error}");
+    }
+    static void SSOTest()
+    {
+        _routeHandlerBuilders.Add((app) =>
+        {
+            var builder = app.MapGet("api/v1/sso/test",
+                async (CancellationToken cancellationToken) =>
+                {
+                    var result = string.Empty;
+                    result += File.Exists(GetRequestPath()) ? "درخواست: " + File.ReadAllText(GetRequestPath()) : "";
+                    result += Environment.NewLine + Environment.NewLine;
+                    result += File.Exists(GetPath()) ? "پاسخ: " + File.ReadAllText(GetPath()) : "";
+                    return TypedResults.Ok(result);
+                }).WithTags(TagName);
+            return builder;
+        });
+    }
+    static void SSOTest2()
+    {
+        _routeHandlerBuilders.Add((app) =>
+        {
+            var builder = app.MapGet("api/v1/sso/test2",
+                async (CancellationToken cancellationToken) =>
+                {
+                    var result = File.Exists(GetResultPath()) ? File.ReadAllText(GetResultPath()) : "";
+                    return TypedResults.Ok(result);
+                }).WithTags(TagName);
+            return builder;
+        });
     }
 }
 static class UrlBuilderExtensions
