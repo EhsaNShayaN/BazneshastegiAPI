@@ -159,13 +159,8 @@ public static partial class LoginEndpoints
         var handler = new JwtSecurityTokenHandler();
         var jwt = handler.ReadJwtToken(ssoCallbackResponse.access_token);
         var domain = jwt.Claims.FirstOrDefault(c => c.Type.Equals("domain", StringComparison.OrdinalIgnoreCase))?.Value;
-        var nationalCode = jwt.Claims.FirstOrDefault(c => c.Type.Equals("nationalcode", StringComparison.OrdinalIgnoreCase))?.Value;
-        var mobile = jwt.Claims.FirstOrDefault(c => c.Type.Equals("mobile", StringComparison.OrdinalIgnoreCase))?.Value;
-        /*if (!hasContent)
-        {
-            mobile = "09121017503";
-            nationalCode = "0045723702";
-        }*/
+        var nationalCode = jwt.Claims.FirstOrDefault(c => c.Type.Equals("nationalcode", StringComparison.OrdinalIgnoreCase))?.Value ?? string.Empty;
+        var mobile = jwt.Claims.FirstOrDefault(c => c.Type.Equals("mobile", StringComparison.OrdinalIgnoreCase))?.Value ?? string.Empty;
         var result = await sender.Send(new LoginForPortalQuery(nationalCode, mobile), cancellationToken);
         var error = string.Empty;
         if (result.IsFailure)
