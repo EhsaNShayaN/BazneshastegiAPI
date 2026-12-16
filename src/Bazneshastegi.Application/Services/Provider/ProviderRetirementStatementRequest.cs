@@ -1,4 +1,5 @@
 ﻿namespace Bazneshastegi.Application.Services.Provider;
+
 public readonly record struct ProviderRetirementStatementRequest(string RetirementStatementId);
 
 public readonly record struct ProviderRetirementStatementResponse(
@@ -29,7 +30,7 @@ public readonly record struct ProviderRetirementStatementResponse(
     string RetirementDocumentName,
     decimal? SumRetirementStatementAmount,
     string DocumentSignature,
-    string RetiredGroup,
+    decimal? RetiredGroup,
     DateTime? RetirementDate,
     ProviderRetirementStatementRelatedResponse[] RetirementStatementRelatedList,
     ProviderRetirementStatementAmountResponse[] RetirementStatementAmountList);

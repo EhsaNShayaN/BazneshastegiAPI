@@ -1,4 +1,5 @@
 ﻿namespace Bazneshastegi.Contracts.FormsContract.RetirementStatementContract;
+
 public readonly record struct RetirementStatementApiResponse(
     string DeathTimeForTemplate,
     string RetirementStatementID,
@@ -27,7 +28,7 @@ public readonly record struct RetirementStatementApiResponse(
     string RetirementDocumentName,
     decimal? SumRetirementStatementAmount,
     string DocumentSignature,
-    string RetiredGroup,
+    decimal? RetiredGroup,
     DateTime? RetirementDate,
     RetirementStatementRelatedApiResponse[] RetirementStatementRelatedList,
     RetirementStatementAmountApiResponse[] RetirementStatementAmountList);

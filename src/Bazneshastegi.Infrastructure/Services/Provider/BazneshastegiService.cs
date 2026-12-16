@@ -778,7 +778,7 @@ public sealed class BazneshastegiService : IBazneshastegiService
         string retirementStatementId,
         CancellationToken cancellationToken)
     {
-        var endpoint = $"api/RetirementStatement/GetRetirementStatement?retirementStatementId={retirementStatementId}";
+        var endpoint = $"api/RetirementStatement/GetRetirementStatementForPortal?retirementStatementId={retirementStatementId}";
 
         return await HttpProxyHelper.GetBazneshastegiRequest<ProviderRetirementStatementRequest, ProviderRetirementStatementResponse>(
             () => ValueTask.FromResult(PrimitiveResult.Success(this._httpClientFactory.CreateClient(HttpClientName))),
