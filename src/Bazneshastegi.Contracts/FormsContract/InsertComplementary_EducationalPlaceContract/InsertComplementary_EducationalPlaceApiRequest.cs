@@ -1,4 +1,5 @@
 ﻿namespace Bazneshastegi.Contracts.FormsContract.InsertComplementary_EducationalPlaceContract;
+
 public readonly record struct InsertComplementary_EducationalPlaceApiRequest(
     string RequestComplementaryID,
     string RelatedPersonID,
@@ -7,4 +8,4 @@ public readonly record struct InsertComplementary_EducationalPlaceApiRequest(
     string RequestTypeID,
     string FacilityGiverLookupID,
     string FacilityGiverDesc,
-    int ProfitOrDiscountPercent);
+    int? ProfitOrDiscountPercent);

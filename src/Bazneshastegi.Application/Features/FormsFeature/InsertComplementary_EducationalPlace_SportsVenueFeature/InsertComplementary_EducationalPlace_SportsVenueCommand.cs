@@ -11,7 +11,7 @@ public sealed record class InsertComplementary_EducationalPlace_SportsVenueComma
     string RequestTypeID,
     string FacilityGiverLookupID,
     string FacilityGiverDesc,
-    int ProfitOrDiscountPercent) : IPrimitiveResultCommand<InsertComplementary_EducationalPlace_SportsVenueCommandResponse>,
+    int? ProfitOrDiscountPercent) : IPrimitiveResultCommand<InsertComplementary_EducationalPlace_SportsVenueCommandResponse>,
     IValidatableRequest<InsertComplementary_EducationalPlace_SportsVenueCommand>
 {
     public ValueTask<PrimitiveResult<InsertComplementary_EducationalPlace_SportsVenueCommand>> Validate() => PrimitiveResult.Success(this)
