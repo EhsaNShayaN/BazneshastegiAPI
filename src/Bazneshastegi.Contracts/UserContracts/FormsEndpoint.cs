@@ -48,6 +48,7 @@ public sealed class FormsEndpoint : ApiEndpointBase
     public EndpointInfo GetPayListForPortal { get; private set; }
     public EndpointInfo GetRetirementStatement { get; private set; }
     public EndpointInfo GetPay { get; private set; }
+    public EndpointInfo GetAllRequestsForPortal { get; private set; }
 
     public FormsEndpoint()
     {
@@ -329,6 +330,13 @@ public sealed class FormsEndpoint : ApiEndpointBase
            this.GetUrl("GetPay"),
            "GetPay",
            "GetPay",
+           _tag);
+
+        GetAllRequestsForPortal = new EndpointInfo(
+           this.GetUrl("GetAllRequestsForPortal"),
+           this.GetUrl("GetAllRequestsForPortal"),
+           "GetAllRequestsForPortal",
+           "GetAllRequestsForPortal",
            _tag);
     }
 }

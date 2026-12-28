@@ -1,4 +1,5 @@
 ﻿namespace Bazneshastegi.Application.Services.Provider;
+
 public interface IBazneshastegiLoginService
 {
     ValueTask<PrimitiveResult<ProviderLoginResponse>> Login(string username, string password, CancellationToken cancellationToken);
@@ -100,5 +101,8 @@ public interface IBazneshastegiService : IBazneshastegiLoginService
         CancellationToken cancellationToken);
     ValueTask<PrimitiveResult<ProviderPayResponse>> GetPay(
         string payId,
+        CancellationToken cancellationToken);
+    ValueTask<PrimitiveResult<ProviderOpenRequestsResponse[]>> GetOpenRequests(
+        string personID,
         CancellationToken cancellationToken);
 }

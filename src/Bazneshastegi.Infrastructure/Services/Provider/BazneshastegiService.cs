@@ -806,4 +806,20 @@ public sealed class BazneshastegiService : IBazneshastegiService
                 result => ValueTask.FromResult(PrimitiveResult.Failure<ProviderPayResponse>("", result.Error))
             );
     }
+    public async ValueTask<PrimitiveResult<ProviderOpenRequestsResponse[]>> GetOpenRequests(
+        string personID,
+        CancellationToken cancellationToken)
+    {
+        var endpoint = $"api/Request/GetAllRequestsForPortal?personID={personID}";
+
+        return await HttpProxyHelper.GetBazneshastegiRequest<ProviderOpenRequestsRequest, ProviderOpenRequestsResponse>(
+            () => ValueTask.FromResult(PrimitiveResult.Success(this._httpClientFactory.CreateClient(HttpClientName))),
+            endpoint,
+            new ProviderOpenRequestsRequest(personID, string.Empty, string.Empty, string.Empty, string.Empty),
+            cancellationToken)
+            .MapIf(result => result.Status,
+                result => ValueTask.FromResult(PrimitiveResult.Success(result.ItemList.ToArray())),
+                result => ValueTask.FromResult(PrimitiveResult.Failure<ProviderOpenRequestsResponse[]>("", result.Error))
+            );
+    }
 }
