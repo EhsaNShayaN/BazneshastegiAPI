@@ -105,4 +105,7 @@ public interface IBazneshastegiService : IBazneshastegiLoginService
     ValueTask<PrimitiveResult<ProviderOpenRequestsResponse[]>> GetOpenRequests(
         string personID,
         CancellationToken cancellationToken);
+    ValueTask<PrimitiveResult<ProviderPrintResponse>> GetPrint(
+        string requestID,
+        CancellationToken cancellationToken);
 }

@@ -822,4 +822,21 @@ public sealed class BazneshastegiService : IBazneshastegiService
                 result => ValueTask.FromResult(PrimitiveResult.Failure<ProviderOpenRequestsResponse[]>("", result.Error))
             );
     }
+    public async
+    ValueTask<PrimitiveResult<ProviderPrintResponse>> GetPrint(
+        string requestID,
+        CancellationToken cancellationToken)
+    {
+        var endpoint = $"api/print/GetPrint?requestID={requestID}";
+
+        return await HttpProxyHelper.GetBazneshastegiRequest<ProviderPrintRequest, ProviderPrintResponse>(
+            () => ValueTask.FromResult(PrimitiveResult.Success(this._httpClientFactory.CreateClient(HttpClientName))),
+            endpoint,
+            new ProviderPrintRequest(requestID),
+            cancellationToken)
+            .MapIf(result => result.Status,
+                result => ValueTask.FromResult(PrimitiveResult.Success(result.ItemList.FirstOrDefault())),
+                result => ValueTask.FromResult(PrimitiveResult.Failure<ProviderPrintResponse>("", result.Error))
+            );
+    }
 }
